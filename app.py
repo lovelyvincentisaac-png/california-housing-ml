@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -20,10 +22,17 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    return joblib.load("model/random_forest_model.pkl")
+    return joblib.load(Path(__file__).resolve().parent / "model" / "random_forest_model.pkl")
 
 
-model = load_model()
+try:
+    model = load_model()
+except FileNotFoundError:
+    st.error("No trained model found. Run python ml_project.py from the repository first, then restart the app.")
+    st.stop()
+except Exception:
+    st.error("The model could not be loaded. Check your dependencies or retrain it in this environment.")
+    st.stop()
 
 
 # -------------------------
@@ -67,7 +76,7 @@ with metric_col3:
     )
 
 st.caption(
-    "The model was evaluated on 4,128 unseen test samples from the "
+    "Recorded development results: evaluated on 4,128 unseen test samples from the "
     "California Housing dataset."
 )
 
@@ -189,6 +198,10 @@ if st.button(
         "Latitude": [latitude],
         "Longitude": [longitude]
     })
+
+    if ave_bedrooms > ave_rooms:
+        st.warning("Average bedrooms cannot exceed average rooms.")
+        st.stop()
 
     prediction = model.predict(input_data)
 
