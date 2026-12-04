@@ -2,7 +2,7 @@
 # CALIFORNIA HOUSING ML PROJECT
 # -------------------------
 
-import os
+from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
@@ -103,7 +103,11 @@ def plot_predictions(y_true, predictions):
     plt.title("Random Forest: Actual vs Predicted House Values")
 
     plt.tight_layout()
-    plt.show()
+    output = Path(__file__).resolve().parent / "model" / "actual_vs_predicted.png"
+    output.parent.mkdir(exist_ok=True)
+    plt.savefig(output, dpi=150)
+    plt.close()
+    print(f"Prediction plot saved to: {output}")
 
 
 # -------------------------
@@ -113,9 +117,10 @@ def plot_predictions(y_true, predictions):
 def save_model(model):
     """Save the trained model so it can be used for inference."""
 
-    os.makedirs("model", exist_ok=True)
+    model_dir = Path(__file__).resolve().parent / "model"
+    model_dir.mkdir(exist_ok=True)
 
-    model_path = "model/random_forest_model.pkl"
+    model_path = model_dir / "random_forest_model.pkl"
 
     joblib.dump(model, model_path)
 
