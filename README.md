@@ -166,7 +166,7 @@ The application converts the inputs into the same feature structure used during 
 
 The resulting prediction is then displayed as an estimated median house value.
 
-Input ranges are restricted to values represented by the training dataset to reduce unrealistic inputs.
+Input ranges are bounded to reduce unrealistic inputs, and average bedrooms cannot exceed average rooms. These checks do not guarantee that all combinations are realistic.
 
 ## Project Structure
 
@@ -217,7 +217,7 @@ pip install -r requirements.txt
 
 ## Training the Model
 
-The trained Random Forest model is not stored in the GitHub repository because the generated model file is approximately 276 MB.
+Only load model files you trust: Joblib deserialisation can execute code. The trained Random Forest model is not stored in the GitHub repository because the generated model file is approximately 276 MB.
 
 Before running the application for the first time, train and save the model:
 
@@ -231,7 +231,7 @@ This creates:
 model/random_forest_model.pkl
 ```
 
-The training script also evaluates the models, performs cross-validation and displays the Actual vs Predicted graph.
+The training script also evaluates the models, performs cross-validation and saves the Actual vs Predicted graph to `model/actual_vs_predicted.png`.
 
 ## Running the Application
 
